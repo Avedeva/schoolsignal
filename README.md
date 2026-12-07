@@ -70,7 +70,7 @@ Import only data you are authorised to access. Keep only fields needed to assess
 
 ## Deployment
 
-The dashboard is locally runnable with `streamlit run app.py`. A deployment-ready `.streamlit/config.toml` and `runtime.txt` are included. Publishing to Streamlit Community Cloud still requires a GitHub repository and account authorization; this checkout has no connected GitHub remote or deployment URL, so none is claimed here. No real LinkedIn data or credentials are needed for the synthetic fixture.
+The dashboard is locally runnable with `streamlit run app.py`. A deployment-ready `.streamlit/config.toml` and `runtime.txt` are included. The public source repository is [Avedeva/schoolsignal](https://github.com/Avedeva/schoolsignal). A temporary verified preview tunnel is available during the current run; it is not a durable production deployment. Streamlit Community Cloud still requires an interactive account connection. No real LinkedIn data or credentials are needed for the synthetic fixture.
 
 Before deployment, run `python -m pytest -q`, `python -m compileall -q src tests app.py cli.py`, and a CLI smoke run with an authorised or clearly labeled test source. This repository has no connected live LinkedIn integration.
 

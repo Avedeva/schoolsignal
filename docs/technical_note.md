@@ -28,7 +28,7 @@ Store only professional fields needed for the outreach use case, document source
 
 ## Setup and deployment
 
-Python 3.11+ and pinned dependencies are listed in `requirements.txt`. Run locally with `streamlit run app.py` or use `python cli.py --help`. The intended deployment is Streamlit Community Cloud backed by a GitHub repository; the app includes deployment configuration, but this environment has no GitHub/Streamlit authorization or live URL. Real model analysis requires Sentence Transformer weights, while the labeled offline mode is only for fixtures/tests.
+Python 3.11+ and pinned dependencies are listed in `requirements.txt`. Run locally with `streamlit run app.py` or use `python cli.py --help`. The public source is [Avedeva/schoolsignal](https://github.com/Avedeva/schoolsignal). A temporary Cloudflare quick tunnel can expose the verified local app, but it has no uptime guarantee; a durable Streamlit Community Cloud deployment still requires an interactive account connection. Real model analysis requires Sentence Transformer weights, while the labeled offline mode is only for fixtures/tests.
 
 ## Phase 6 verification and demo
 
