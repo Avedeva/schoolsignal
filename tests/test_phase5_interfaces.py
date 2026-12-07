@@ -22,6 +22,17 @@ def test_streamlit_entrypoint_is_exposed_without_importing_streamlit_at_module_l
     assert callable(main)
 
 
+def test_streamlit_app_navigates_and_runs_fixture() -> None:
+    from streamlit.testing.v1 import AppTest
+
+    app = AppTest.from_file(str(PROJECT_ROOT / "app.py")).run()
+    assert app.title[0].value == "SchoolSignal"
+    app.radio[0].set_value("Discovery").run()
+    app.button[0].click().run()
+    assert app.success
+    assert not app.error
+
+
 def test_shared_pipeline_and_streamlit_demo_helper_produce_traceable_result() -> None:
     result = run_fixture_demo()
 
