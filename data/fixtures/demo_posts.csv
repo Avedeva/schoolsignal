@@ -1,0 +1,6 @@
+post_id,post_url,author_name,published_at,snippet,source_type
+DEMO-P01,https://example.com/posts/demo-01,DEMO AUTHOR 01,2026-11-30,"DEMO DATA: K12 B2B Sales discussion about school procurement and leadership priorities.",synthetic_fixture
+DEMO-P02,https://example.com/posts/demo-02,DEMO AUTHOR 02,2026-11-27,"DEMO DATA: K12 B2B Sales conversation about education partnerships across schools.",synthetic_fixture
+DEMO-P03,https://example.com/posts/demo-03,DEMO AUTHOR 03,2026-11-22,"DEMO DATA: K12 B2B Sales example about services for school leadership teams.",synthetic_fixture
+DEMO-P04,https://example.com/posts/demo-04,DEMO AUTHOR 04,2026-11-18,"DEMO DATA: K12 B2B Sales example about EdTech adoption in school networks.",synthetic_fixture
+DEMO-P05,https://example.com/posts/demo-05,DEMO AUTHOR 05,2026-11-12,"DEMO DATA: K12 B2B Sales discussion about trust with school decision-makers.",synthetic_fixture

@@ -1,0 +1,5 @@
+streamlit==1.56.0
+pandas==2.3.3
+sentence-transformers==5.1.0
+scikit-learn==1.7.2
+pytest==8.4.2

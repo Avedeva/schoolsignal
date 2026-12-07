@@ -1,0 +1,67 @@
+"""Command-line entry point for the school influencer discovery pipeline."""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+SRC = ROOT / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from edxso_discovery.analysis import OfflineDemoEncoder  # noqa: E402
+from edxso_discovery.config import DEFAULT_PHRASE  # noqa: E402
+from edxso_discovery.exports import write_exports  # noqa: E402
+from edxso_discovery.pipeline import run_pipeline_from_files  # noqa: E402
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description="Rank school-ecosystem profiles from authorised CSV/JSON imports."
+    )
+    parser.add_argument("--phrase", default=DEFAULT_PHRASE)
+    parser.add_argument("--posts", required=True, type=Path)
+    parser.add_argument("--commenters", required=True, type=Path)
+    parser.add_argument("--format", choices=("csv", "json", "both"), default="both")
+    parser.add_argument("--output-dir", type=Path, default=Path("exports"))
+    parser.add_argument(
+        "--mock-embeddings",
+        action="store_true",
+        help="Use deterministic offline embeddings for fixtures/tests; not production analysis.",
+    )
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    try:
+        result = run_pipeline_from_files(
+            args.phrase,
+            posts_path=args.posts,
+            commenters_path=args.commenters,
+            encoder=OfflineDemoEncoder() if args.mock_embeddings else None,
+        )
+        paths = write_exports(
+            result,
+            args.output_dir,
+            export_format=args.format,
+        )
+    except (OSError, RuntimeError, ValueError) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
+
+    print(f"Phrase: {result.phrase}")
+    print(f"Selected posts: {len(result.selected_posts)}")
+    print(f"Unique commenter profiles: {len(result.profiles)}")
+    if result.warning:
+        print(f"Warning: {result.warning}")
+    for kind, path in paths.items():
+        print(f"{kind.upper()} export: {path}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

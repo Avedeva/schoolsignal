@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+
+# Local configuration and private learning notes
+.env
+learn.md
+
+# Local model cache and generated exports
+.cache/
+.streamlit/secrets.toml
+exports/
+

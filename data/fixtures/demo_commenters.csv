@@ -1,0 +1,12 @@
+post_id,name,profile_url,current_role,organization,location,headline,about,experience_summary,fixture_id
+DEMO-P01,DEMO ALICE ADVISOR,https://example.com/profiles/demo-alice,Education consultant,DEMO ADVISORY CO,Delhi,School ecosystem advisor,Supports school leaders with growth strategy,Advises several schools,DEMO-C01
+DEMO-P01,DEMO BOB PRINCIPAL,https://example.com/profiles/demo-bob,Former school principal,DEMO SCHOOL GROUP,Mumbai,Former principal and school leader,,Led two schools before advising operators,DEMO-C02
+DEMO-P02,DEMO ALICE ADVISOR,https://example.com/profiles/demo-alice,Education consultant,DEMO ADVISORY CO,Delhi,School ecosystem advisor,Supports school leaders with growth strategy,Advises several schools,DEMO-C01
+DEMO-P02,DEMO CAROL FOUNDER,https://example.com/profiles/demo-carol,EdTech founder,DEMO LEARNING LAB,Bengaluru,Founder serving schools,Builds tools used by multiple schools,Works with school networks,DEMO-C03
+DEMO-P03,DEMO BOB PRINCIPAL,https://example.com/profiles/demo-bob,Former school principal,DEMO SCHOOL GROUP,Mumbai,Former principal and school leader,,Led two schools before advising operators,DEMO-C02
+DEMO-P03,DEMO DANA TRUSTEE,https://example.com/profiles/demo-dana,School trustee,DEMO EDUCATION TRUST,Chennai,Trustee and board member,Governance experience in education,Supports school boards,DEMO-C04
+DEMO-P04,DEMO CAROL FOUNDER,https://example.com/profiles/demo-carol,EdTech founder,DEMO LEARNING LAB,Bengaluru,Founder serving schools,Builds tools used by multiple schools,Works with school networks,DEMO-C03
+DEMO-P04,DEMO ELI LIMITED,https://example.com/profiles/demo-eli,,,,,,DEMO-C05
+DEMO-P05,DEMO ALICE ADVISOR,https://example.com/profiles/demo-alice,Education consultant,DEMO ADVISORY CO,Delhi,School ecosystem advisor,Supports school leaders with growth strategy,Advises several schools,DEMO-C01
+DEMO-P05,DEMO DANA TRUSTEE,https://example.com/profiles/demo-dana,School trustee,DEMO EDUCATION TRUST,Chennai,Trustee and board member,Governance experience in education,Supports school boards,DEMO-C04
+DEMO-P05,DEMO FRANK OWNER,https://example.com/profiles/demo-frank,School director,DEMO SCHOOL NETWORK,Jaipur,Director of a school network,Owns a small school group,Works with school principals,DEMO-C06
