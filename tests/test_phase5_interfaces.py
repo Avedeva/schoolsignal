@@ -28,9 +28,10 @@ def test_streamlit_app_navigates_and_runs_fixture() -> None:
     app = AppTest.from_file(str(PROJECT_ROOT / "app.py")).run()
     assert app.title[0].value == "SchoolSignal"
     app.radio[0].set_value("Discovery").run()
-    app.button[0].click().run()
+    app.button[0].click().run(timeout=10)
     assert app.success
     assert not app.error
+    assert app.dataframe
 
 
 def test_shared_pipeline_and_streamlit_demo_helper_produce_traceable_result() -> None:

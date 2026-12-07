@@ -177,6 +177,17 @@ def _render_discovery(st: Any) -> None:
         finally:
             for path in temporary_paths:
                 path.unlink(missing_ok=True)
+    result = st.session_state.get("pipeline_result")
+    if result is not None:
+        if result.warning:
+            st.warning(result.warning)
+        st.subheader("Recent relevant posts")
+        st.dataframe(
+            _post_rows(result),
+            use_container_width=True,
+            hide_index=True,
+            column_config={"URL": st.column_config.LinkColumn("URL")},
+        )
 
 
 def _render_ranked_profiles(st: Any, result: PipelineResult | None) -> None:
