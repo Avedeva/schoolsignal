@@ -8,15 +8,18 @@ from collections.abc import Mapping, Sequence
 from typing import Any
 
 from .analysis import SentenceTransformerEncoder, analyze_profiles
+from .capture import capture_commenters
 from .config import DEFAULT_PHRASE
 from .discovery import discover_posts
-from .ingestion import load_commenters, load_posts, validate_commenters, validate_posts
-from .processing import (
-    deduplicate_commenters,
-    normalize_commenters,
-)
+from .ingestion import load_commenters, load_posts, validate_posts
 from .ranking import rank_profiles
-from .schemas import DeduplicatedCommenter, PostRecord, ProfileAnalysis, RankedProfile
+from .schemas import (
+    CompletenessLedger,
+    DeduplicatedCommenter,
+    PostRecord,
+    ProfileAnalysis,
+    RankedProfile,
+)
 
 
 @dataclass(frozen=True)
@@ -29,6 +32,7 @@ class PipelineResult:
     analyses: list[ProfileAnalysis]
     ranked_profiles: list[RankedProfile]
     warning: str | None
+    completeness: CompletenessLedger
 
 
 def run_pipeline(
@@ -44,20 +48,14 @@ def run_pipeline(
     """Run ingestion, discovery, extraction, analysis, and ranking together."""
 
     normalized_posts = validate_posts(posts)
-    normalized_commenters = normalize_commenters(validate_commenters(commenters))
     analysis_encoder = encoder if encoder is not None else SentenceTransformerEncoder()
     selected_posts, warning = discover_posts(
         phrase,
         normalized_posts,
         encoder=analysis_encoder,
     )
-    selected_post_ids = {post["post_id"] for post in selected_posts}
-    selected_commenters = [
-        commenter
-        for commenter in normalized_commenters
-        if commenter["post_id"] in selected_post_ids
-    ]
-    profiles = deduplicate_commenters(selected_commenters, selected_posts)
+    capture = capture_commenters(commenters, selected_posts)
+    profiles = capture.profiles
     analyses = analyze_profiles(
         profiles,
         encoder=analysis_encoder,
@@ -72,6 +70,7 @@ def run_pipeline(
         analyses=analyses,
         ranked_profiles=ranked_profiles,
         warning=warning,
+        completeness=capture.ledger,
     )
 
 

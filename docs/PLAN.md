@@ -33,13 +33,15 @@ Verification: `ruff check .` → All checks passed; `python -m pytest -q` → 31
 
 Verification: `ruff check .` → All checks passed; `python -m pytest -q` → 34 passed.
 
-### 3. Commenter capture, de-duplication, completeness ledger — in progress
+### 3. Commenter capture, de-duplication, completeness ledger — complete
 
 - Persist supplied commenter/post relationships.
 - Deduplicate only by normalized valid profile URL; never merge anonymous rows by name alone.
 - Track expected relationship count, captured count, excluded rows, missing profile URLs, and coverage percentage.
 
-### 4. AI analysis with verified evidence, ranking — planned
+Verification: `ruff check .` → All checks passed; `python -m pytest -q` → 36 passed.
+
+### 4. AI analysis with verified evidence, ranking — in progress
 
 - Store observed fields separately from model-inferred categories.
 - Add evidence records with source field, text span/value, provenance, and verification state.

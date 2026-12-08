@@ -42,6 +42,8 @@ def test_shared_pipeline_and_streamlit_demo_helper_produce_traceable_result() ->
     assert result.warning is None
     assert len(result.profiles) == 6
     assert len(result.ranked_profiles) == 6
+    assert result.completeness["captured_relationships"] == 11
+    assert result.completeness["coverage_pct"] == 100.0
     assert any(row["name"] == "DEMO ALICE ADVISOR" for row in result.ranked_profiles)
 
 
@@ -94,6 +96,7 @@ def test_csv_json_exports_and_file_writer(tmp_path) -> None:
     assert payload["phrase"] == "K12 B2B Sales"
     assert len(payload["posts"]) == 5
     assert len(payload["profiles"]) == 6
+    assert payload["completeness"]["captured_relationships"] == 11
     assert len(list(csv.DictReader(export_posts_csv(result).splitlines()))) == 5
     relationship_rows = list(csv.DictReader(export_relationships_csv(result).splitlines()))
     assert len(relationship_rows) == 11

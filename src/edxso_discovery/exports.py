@@ -63,6 +63,7 @@ def export_json(result: PipelineResult) -> str:
         "posts": result.selected_posts,
         "profiles": result.ranked_profiles,
         "analyses": result.analyses,
+        "completeness": result.completeness,
     }
     return json.dumps(payload, ensure_ascii=False, indent=2)
 
