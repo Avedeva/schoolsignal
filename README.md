@@ -58,7 +58,7 @@ See `src/edxso_discovery/schemas.py` and `data/fixtures/` for the initial schema
 
 ## AI and ranking plan
 
-The classifier compares supplied profile text with eight school ecosystem descriptions using `sentence-transformers/all-MiniLM-L6-v2` embeddings and cosine similarity. Exact keywords are not the sole classifier. The relevance score is:
+The classifier compares supplied profile text with eight school ecosystem descriptions using `sentence-transformers/all-MiniLM-L6-v2` embeddings and cosine similarity. Exact keywords are not the sole classifier. Observed profile fields become deterministic evidence records; inferred category labels never become evidence, and ranked explanations reference evidence IDs. The relevance score is:
 
 `0.50 × semantic similarity + 0.30 × ecosystem evidence + 0.20 × engagement coverage`
 

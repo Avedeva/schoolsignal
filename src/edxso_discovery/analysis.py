@@ -8,11 +8,12 @@ fields visible so inferred categories are not mistaken for facts.
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
+from hashlib import sha256
 from math import sqrt
 from typing import Any
 
 from .config import EMBEDDING_MODEL, TARGET_CATEGORIES
-from .schemas import CategoryMatch, ProfileAnalysis
+from .schemas import CategoryMatch, EvidenceRecord, ProfileAnalysis
 
 
 class SentenceTransformerEncoder:
@@ -156,6 +157,42 @@ def profile_evidence(profile: Mapping[str, Any]) -> list[str]:
     return evidence
 
 
+def profile_evidence_records(
+    profile: Mapping[str, Any],
+    *,
+    profile_key: str,
+    provenance: str = "source_observed",
+    source_ref: str = "",
+) -> list[EvidenceRecord]:
+    """Create deterministic evidence IDs from supplied professional fields.
+
+    ``verified`` remains false unless an upstream authorised source explicitly
+    verifies a field; the model never upgrades an inference into a fact.
+    """
+
+    records: list[EvidenceRecord] = []
+    for field, label in _PROFILE_FIELDS:
+        value = str(profile.get(field, "") or "").strip()
+        if not value:
+            continue
+        digest = sha256(
+            f"{profile_key}|{field}|{value}|{provenance}|{source_ref}".encode("utf-8")
+        ).hexdigest()[:16]
+        records.append(
+            {
+                "evidence_id": f"ev-{digest}",
+                "run_id": "",
+                "profile_key": profile_key,
+                "field_name": field,
+                "value": value,
+                "provenance": provenance,
+                "verified": False,
+                "source_ref": source_ref,
+            }
+        )
+    return records
+
+
 def build_profile_text(profile: Mapping[str, Any]) -> str:
     """Build the text sent to the embedding model from supplied fields only."""
 
@@ -204,8 +241,17 @@ class SemanticProfileAnalyzer:
         )
 
         results: list[ProfileAnalysis] = []
-        for profile, text, vector in zip(profiles, profile_texts, profile_vectors):
+        for index, (profile, text, vector) in enumerate(
+            zip(profiles, profile_texts, profile_vectors), start=1
+        ):
             evidence = profile_evidence(profile)
+            profile_key = str(profile.get("profile_url", "") or "") or (
+                f"anonymous:{index}:{profile.get('name', '')}"
+            )
+            evidence_records = profile_evidence_records(
+                profile,
+                profile_key=profile_key,
+            )
             if not evidence:
                 results.append(
                     {
@@ -217,6 +263,7 @@ class SemanticProfileAnalyzer:
                         "ecosystem_indicators": [],
                         "matches": [],
                         "evidence": [],
+                        "evidence_records": [],
                         "explanation": "No professional profile information was supplied, so no category was inferred.",
                     }
                 )
@@ -270,6 +317,7 @@ class SemanticProfileAnalyzer:
                     "ecosystem_indicators": indicators,
                     "matches": matches,
                     "evidence": evidence,
+                    "evidence_records": evidence_records,
                     "explanation": explanation,
                 }
             )

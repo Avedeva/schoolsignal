@@ -133,6 +133,11 @@ def _explanation(
 ) -> str:
     indicators = analysis.get("ecosystem_indicators", []) or []
     evidence = analysis.get("evidence", []) or []
+    evidence_ids = [
+        str(item.get("evidence_id", ""))
+        for item in analysis.get("evidence_records", []) or []
+        if isinstance(item, Mapping) and item.get("evidence_id")
+    ]
     indicator_text = ", ".join(str(item) for item in indicators) or "none crossed the threshold"
     return (
         f"Final relevance score: {final_score:.2f}/100 = "
@@ -145,6 +150,7 @@ def _explanation(
         f"Engagement coverage: {components['engagement_coverage']:.2f}/100 from "
         f"{_post_count(profile)} distinct supplied post(s). "
         f"Evidence quality: {components['evidence_quality']:.2f}/100. "
+        f"Evidence IDs: {', '.join(evidence_ids) or 'none'}. "
         f"Indicators: {indicator_text}."
     )
 
@@ -196,6 +202,11 @@ def rank_profiles(
             "final_score": final_score,
             "strongest_categories": list(analysis.get("strongest_categories", []) or []),
             "ecosystem_indicators": list(analysis.get("ecosystem_indicators", []) or []),
+            "evidence_ids": [
+                str(item.get("evidence_id", ""))
+                for item in analysis.get("evidence_records", []) or []
+                if isinstance(item, Mapping) and item.get("evidence_id")
+            ],
             "explanation": _explanation(
                 profile, analysis, components, validated_weights, final_score
             ),

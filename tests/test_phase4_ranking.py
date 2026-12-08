@@ -36,6 +36,19 @@ def analysis(
         "ecosystem_indicators": [f"indicator-{index}" for index in range(matched)],
         "evidence": [f"field-{index}" for index in range(evidence)],
         "matches": [{"matched": index < matched} for index in range(6)],
+        "evidence_records": [
+            {
+                "evidence_id": f"ev-{index}",
+                "run_id": "",
+                "profile_key": "profile",
+                "field_name": "current_role",
+                "value": f"field-{index}",
+                "provenance": "test",
+                "verified": False,
+                "source_ref": "",
+            }
+            for index in range(evidence)
+        ],
     }
 
 
@@ -104,6 +117,7 @@ def test_rank_profiles_sorts_and_explains_each_component() -> None:
     assert "3 observed profile field(s)" not in ranked[0]["explanation"]
     assert "4 observed profile field(s)" in ranked[0]["explanation"]
     assert "3 distinct supplied post(s)" in ranked[0]["explanation"]
+    assert ranked[0]["evidence_ids"] == ["ev-0", "ev-1", "ev-2", "ev-3"]
 
 
 def test_rank_profiles_rejects_mismatched_inputs_and_handles_empty_evidence() -> None:

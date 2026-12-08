@@ -8,6 +8,7 @@ from edxso_discovery.analysis import (
     analyze_profiles,
     build_profile_text,
     cosine_similarity,
+    profile_evidence_records,
     semantic_text_scores,
 )
 
@@ -87,6 +88,9 @@ def test_analyzer_returns_semantic_matches_and_explainable_evidence() -> None:
     ]
     assert "Observed evidence:" in analysis["explanation"]
     assert all(0 <= match["score"] <= 100 for match in analysis["matches"])
+    assert analysis["evidence_records"]
+    assert all(not record["verified"] for record in analysis["evidence_records"])
+    assert all(record["field_name"] != "ecosystem_indicators" for record in analysis["evidence_records"])
 
 
 def test_missing_profile_text_is_not_classified() -> None:
@@ -109,6 +113,14 @@ def test_missing_profile_text_is_not_classified() -> None:
     assert result[0]["matches"] == []
     assert result[0]["ecosystem_indicators"] == []
     assert "No professional profile information" in result[0]["explanation"]
+
+
+def test_evidence_ids_are_deterministic_and_grounded_in_fields() -> None:
+    profile = {"current_role": "Education advisor", "about": "Supports schools"}
+    first = profile_evidence_records(profile, profile_key="profile-1")
+    second = profile_evidence_records(profile, profile_key="profile-1")
+    assert first == second
+    assert {record["field_name"] for record in first} == {"current_role", "about"}
 
 
 def test_sentence_transformer_encoder_is_lazy() -> None:

@@ -25,6 +25,7 @@ _CSV_FIELDS = (
     "final_score",
     "strongest_categories",
     "ecosystem_indicators",
+    "evidence_ids",
     "post_ids",
     "post_urls",
     "explanation",
@@ -36,6 +37,7 @@ def _csv_row(profile: dict[str, Any]) -> dict[str, Any]:
     for field in (
         "strongest_categories",
         "ecosystem_indicators",
+        "evidence_ids",
         "post_ids",
         "post_urls",
     ):

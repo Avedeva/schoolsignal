@@ -1,5 +1,7 @@
 """Typed row shapes for source imports and traceable results."""
 
+from __future__ import annotations
+
 from typing import NotRequired, TypedDict
 
 
@@ -68,6 +70,7 @@ class ProfileAnalysis(TypedDict):
     ecosystem_indicators: list[str]
     matches: list[CategoryMatch]
     evidence: list[str]
+    evidence_records: list[EvidenceRecord]
     explanation: str
 
 
@@ -93,6 +96,7 @@ class RankedProfile(TypedDict):
     final_score: float
     strongest_categories: list[str]
     ecosystem_indicators: list[str]
+    evidence_ids: list[str]
     explanation: str
 
 

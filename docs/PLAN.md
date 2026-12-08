@@ -41,13 +41,15 @@ Verification: `ruff check .` → All checks passed; `python -m pytest -q` → 34
 
 Verification: `ruff check .` → All checks passed; `python -m pytest -q` → 36 passed.
 
-### 4. AI analysis with verified evidence, ranking — in progress
+### 4. AI analysis with verified evidence, ranking — complete
 
 - Store observed fields separately from model-inferred categories.
 - Add evidence records with source field, text span/value, provenance, and verification state.
 - Keep the existing semantic classifier and weighted score, but make every ranked explanation point to evidence IDs.
 
-### 5. Evaluation harness — planned
+Verification: `ruff check .` → All checks passed; `python -m pytest -q` → 37 passed.
+
+### 5. Evaluation harness — in progress
 
 - Add fixture-level gold labels for post relevance and profile category relevance.
 - Compute post precision/recall@5, commenter coverage, duplicate rate, ranking precision@k, and explanation evidence coverage.
