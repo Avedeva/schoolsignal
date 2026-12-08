@@ -1,0 +1,70 @@
+# SchoolSignal milestone plan
+
+This plan follows the requested build order. Each milestone is complete only after its code, tests, docs, and verification commands are updated. The missing `EDXSO_SPEC.md` is a standing blocker for exact section-11 sign-off; the assignment text remains the working behavioral specification.
+
+## Verification contract
+
+After every milestone:
+
+```powershell
+ruff check .
+python -m pytest -q
+```
+
+If `ruff` is unavailable, install the pinned development dependency before continuing; do not silently skip the gate.
+
+## Milestones
+
+### 1. Data models, SQLite storage, test dataset — complete
+
+- Add typed run/source/post/commenter/profile/evidence/completeness models.
+- Add a small SQLite repository with schema versioning, run isolation, and delete-by-run controls.
+- Move the synthetic fixture into a versioned test dataset with explicit provenance and no real personal data.
+- Add repository tests for round trips, duplicate protection, and deletion.
+
+Verification: `ruff check .` → All checks passed; `python -m pytest -q` → 31 passed.
+
+### 2. Post discovery and manual URL lane — in progress
+
+- Keep the import adapter as the default lawful path.
+- Add manual post-URL submission that stores user-supplied URLs without fetching LinkedIn.
+- Add source provenance, collection timestamp, and discovery status to each post.
+- Keep semantic ranking over supplied snippets and make the five-post selection auditable.
+
+### 3. Commenter capture, de-duplication, completeness ledger — planned
+
+- Persist supplied commenter/post relationships.
+- Deduplicate only by normalized valid profile URL; never merge anonymous rows by name alone.
+- Track expected relationship count, captured count, excluded rows, missing profile URLs, and coverage percentage.
+
+### 4. AI analysis with verified evidence, ranking — planned
+
+- Store observed fields separately from model-inferred categories.
+- Add evidence records with source field, text span/value, provenance, and verification state.
+- Keep the existing semantic classifier and weighted score, but make every ranked explanation point to evidence IDs.
+
+### 5. Evaluation harness — planned
+
+- Add fixture-level gold labels for post relevance and profile category relevance.
+- Compute post precision/recall@5, commenter coverage, duplicate rate, ranking precision@k, and explanation evidence coverage.
+- Add regression thresholds and a CLI evaluation command.
+
+### 6. UI, CLI, exports, data controls — planned
+
+- Connect Streamlit pages and CLI to persisted runs while preserving the shared pipeline.
+- Add run/source status, completeness ledger, evidence drill-down, and delete/export controls.
+- Export audit metadata, evidence, completeness, posts, profiles, and relationships as CSV/JSON.
+
+### 7. Tests, CI, docs, deployment readiness — planned
+
+- Add ruff configuration, CI workflow, full unit/integration/evaluation tests, and compile checks.
+- Update README, technical note, demo script, and learn.md with the SQLite/data-control architecture.
+- Verify every UI screen with Streamlit AppTest and launch smoke checks.
+- Verify deployment packaging; permanent Streamlit Cloud connection remains a human account action and must not trigger payment.
+
+## Decisions recorded
+
+- SQLite is the local persistence boundary because it is built into Python, reviewable, and sufficient for the MVP.
+- Manual URLs are stored as user-supplied references only; the application never dereferences them.
+- Evidence quality is a separate completeness signal and does not silently alter the configured ranking weights.
+- Synthetic data is retained for deterministic tests and demo only; no fabricated profile is presented as real.

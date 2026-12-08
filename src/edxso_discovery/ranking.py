@@ -8,7 +8,7 @@ from typing import Any
 
 from .config import SCORE_WEIGHTS
 from .processing import engagement_coverage
-from .schemas import ProfileAnalysis, RankedProfile
+from .schemas import RankedProfile
 
 
 RANKING_COMPONENTS = (

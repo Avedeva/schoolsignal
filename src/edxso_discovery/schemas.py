@@ -96,6 +96,55 @@ class RankedProfile(TypedDict):
     explanation: str
 
 
+class RunRecord(TypedDict):
+    """One isolated execution of the discovery workflow."""
+
+    run_id: str
+    phrase: str
+    source_type: str
+    status: str
+    started_at: str
+    completed_at: str
+    warning: str
+
+
+class SourceRecord(TypedDict):
+    """Provenance for a supplied import, manual URL, or fixture."""
+
+    source_id: str
+    run_id: str
+    source_type: str
+    source_ref: str
+    provenance: str
+    collected_at: str
+    status: str
+
+
+class EvidenceRecord(TypedDict):
+    """Observed evidence kept separate from model-inferred labels."""
+
+    evidence_id: str
+    run_id: str
+    profile_key: str
+    field_name: str
+    value: str
+    provenance: str
+    verified: bool
+    source_ref: str
+
+
+class CompletenessLedger(TypedDict):
+    """Coverage accounting for supplied commenter relationships."""
+
+    run_id: str
+    expected_relationships: int
+    captured_relationships: int
+    excluded_relationships: int
+    missing_profile_urls: int
+    coverage_pct: float
+    notes: str
+
+
 POST_FIELDS = tuple(
     field for field in PostRecord.__annotations__ if field != "relevance_score"
 )

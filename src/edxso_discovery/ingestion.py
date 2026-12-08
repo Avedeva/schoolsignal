@@ -13,7 +13,6 @@ from pathlib import Path
 from typing import Any
 
 from .schemas import (
-    COMMENTER_FIELDS,
     POST_FIELDS,
     REQUIRED_COMMENTER_FIELDS,
     REQUIRED_POST_FIELDS,
