@@ -74,6 +74,4 @@ The dashboard is locally runnable with `streamlit run app.py`. A deployment-read
 
 Before deployment, run `python -m pytest -q`, `python -m compileall -q src tests app.py cli.py`, and a CLI smoke run with an authorised or clearly labeled test source. This repository has no connected live LinkedIn integration.
 
-## Learning notes
 
-`learn.md` is a private local learning file and is intentionally ignored by Git. It records architecture decisions, algorithms, debugging notes, and interview preparation without copying source files or storing secrets.
