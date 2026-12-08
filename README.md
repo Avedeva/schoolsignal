@@ -1,5 +1,7 @@
 # SchoolSignal
 
+[Open the live Streamlit app](https://schoolsignal-7kxnfmebfpfdgvzylnegh8.streamlit.app/)
+
 ## What it is
 
 SchoolSignal is an import-first Streamlit and CLI tool for discovering and ranking
