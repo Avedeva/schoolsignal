@@ -65,14 +65,31 @@ Verification: `ruff check .` → All checks passed; `python -m pytest -q` → 39
 
 Verification: `ruff check .` → All checks passed; `python -m pytest -q` → 42 passed. Streamlit AppTest exercised Overview, Discovery, Ranked Profiles, Profile Details, Post Traceability, Export, Data Controls, and Methodology without errors. CLI persistence and `--no-persist` were tested with a temporary SQLite database.
 
-### 7. Tests, CI, docs, deployment readiness — in progress
+### 7. Tests, CI, docs, deployment readiness — complete with explicit blockers
 
 - Add ruff configuration, CI workflow, full unit/integration/evaluation tests, and compile checks.
 - Update README, technical note, demo script, and learn.md with the SQLite/data-control architecture.
 - Verify every UI screen with Streamlit AppTest and launch smoke checks.
 - Verify deployment packaging; permanent Streamlit Cloud connection remains a human account action and must not trigger payment.
 
-Completed in this milestone: ruff configuration, GitHub Actions workflow, deployment instructions, CLI/Streamlit integration tests, and full export/data-control documentation. Remaining checks are the final clean-tree audit, compile/CLI smoke commands, secret/data scan, and a fresh Streamlit process smoke launch.
+Completed in this milestone: ruff configuration, GitHub Actions workflow, deployment instructions, CLI/Streamlit integration tests, and full export/data-control documentation. A fresh Streamlit process launched successfully on port 8502; the temporary public quick-tunnel endpoint returned HTTP 200. The permanent Streamlit Cloud account connection remains a human action.
+
+Final verification evidence (2026-12-09):
+
+```text
+ruff check .                         → All checks passed!
+python -m pytest -q                  → 42 passed in 4.02s
+python -m compileall -q ...          → passed
+python cli.py --help                 → usage printed
+python cli.py --evaluate ...         → all fixture thresholds passed
+secret scan                          → No key-like secrets found in tracked files.
+git diff --check                     → passed
+```
+
+The exact `EDXSO_SPEC.md` was not supplied in the checkout, Git history, or
+attachment folders, so section-11-specific sign-off is blocked until that file is
+provided. The assignment text in the user request is implemented and audited in
+`docs/AUDIT.md`.
 
 ## Decisions recorded
 

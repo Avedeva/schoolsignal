@@ -6,7 +6,7 @@ SchoolSignal is an import-first application for discovering and ranking professi
 
 This repository does not scrape LinkedIn or claim live search access. LinkedIn phrase search and commenter retrieval require an authorised source. The app accepts user-supplied CSV or JSON files, manually supplied post URLs with authorised commenter data, or a licensed provider/API added behind a source adapter. The bundled fixtures are synthetic placeholders with clearly labeled `DEMO ...` names and `example.com` URLs, not LinkedIn posts or people, and must not be used for outreach.
 
-This checkout contains the local MVP: typed schemas, CSV/JSON ingestion, validation, normalization, semantic five-post selection, a no-fetch manual URL lane, commenter deduplication with traceability, lazy CPU Sentence Transformers embeddings, eight-category professional-context classification, configurable weighted ranking with evidence quality, SQLite run storage, a SchoolSignal Streamlit dashboard, a CLI, and separate profile/post/relationship exports.
+This checkout contains the local MVP: typed schemas, CSV/JSON ingestion, validation, normalization, semantic five-post selection, a no-fetch manual URL lane, commenter deduplication with traceability, lazy CPU Sentence Transformers embeddings, eight-category professional-context classification, configurable weighted ranking with evidence quality, SQLite run storage, a SchoolSignal Streamlit dashboard, a CLI, and separate profile/post/relationship/evidence/completeness exports.
 
 ## Planned architecture
 

@@ -50,6 +50,17 @@ The suite includes SQLite round trips and cascade deletion, manual URL no-fetch
 validation, commenter coverage/deduplication, evidence-aware ranking, evaluation
 thresholds, CLI persistence/stateless modes, exports, and all Streamlit screens.
 
+Additional final checks passed:
+
+- `python -m compileall -q src tests app.py cli.py`
+- `python cli.py --help`
+- fixture CLI evaluation: post precision/recall 1.0, commenter coverage 1.0,
+  ranking precision@3 1.0, explanation evidence coverage 1.0
+- tracked-file secret scan: no key-like secrets found
+- `git diff --check`
+- fresh `streamlit run app.py --server.headless true --server.port 8502`
+  reported local/network URLs; the temporary Cloudflare quick tunnel returned HTTP 200
+
 ## Safety invariants
 
 - Never automate LinkedIn browsing, authentication, CAPTCHA handling, rate-limit bypass, or comment scraping.
