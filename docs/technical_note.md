@@ -4,7 +4,7 @@
 
 The project uses an import-first access model. It will process user-uploaded CSV/JSON, manually supplied post URLs with authorised post/commenter records, or a future approved API/licensed-provider adapter. It does not automate LinkedIn browsing or bypass access controls. Imported and synthetic data must be labeled by provenance. A result is only as complete as its supplied source.
 
-The current repository includes the complete local MVP: CSV/JSON ingestion, schema validation, normalization, semantic post selection, commenter/post traceability, lazy CPU Sentence Transformer embeddings, eight-category professional-context classification, configurable weighted scoring, evidence-based explanations, a shared pipeline, a polished Streamlit UI, a CLI, and separate CSV/JSON exports.
+The current repository includes the local MVP: CSV/JSON ingestion, schema validation, normalization, semantic post selection, a manual URL lane that never fetches LinkedIn, commenter/post traceability, SQLite run storage, lazy CPU Sentence Transformer embeddings, eight-category professional-context classification, configurable weighted scoring, evidence-based explanations, a shared pipeline, a polished Streamlit UI, a CLI, and separate CSV/JSON exports.
 
 ## Architecture
 

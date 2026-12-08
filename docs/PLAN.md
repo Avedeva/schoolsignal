@@ -24,14 +24,16 @@ If `ruff` is unavailable, install the pinned development dependency before conti
 
 Verification: `ruff check .` → All checks passed; `python -m pytest -q` → 31 passed.
 
-### 2. Post discovery and manual URL lane — in progress
+### 2. Post discovery and manual URL lane — complete
 
 - Keep the import adapter as the default lawful path.
 - Add manual post-URL submission that stores user-supplied URLs without fetching LinkedIn.
 - Add source provenance, collection timestamp, and discovery status to each post.
 - Keep semantic ranking over supplied snippets and make the five-post selection auditable.
 
-### 3. Commenter capture, de-duplication, completeness ledger — planned
+Verification: `ruff check .` → All checks passed; `python -m pytest -q` → 34 passed.
+
+### 3. Commenter capture, de-duplication, completeness ledger — in progress
 
 - Persist supplied commenter/post relationships.
 - Deduplicate only by normalized valid profile URL; never merge anonymous rows by name alone.

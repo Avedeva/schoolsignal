@@ -7,15 +7,13 @@ from pathlib import Path
 from collections.abc import Mapping, Sequence
 from typing import Any
 
-from .analysis import SentenceTransformerEncoder, analyze_profiles, semantic_text_scores
+from .analysis import SentenceTransformerEncoder, analyze_profiles
 from .config import DEFAULT_PHRASE
+from .discovery import discover_posts
 from .ingestion import load_commenters, load_posts, validate_commenters, validate_posts
 from .processing import (
     deduplicate_commenters,
     normalize_commenters,
-    normalize_posts,
-    select_posts_by_scores,
-    selection_warning,
 )
 from .ranking import rank_profiles
 from .schemas import DeduplicatedCommenter, PostRecord, ProfileAnalysis, RankedProfile
@@ -45,15 +43,14 @@ def run_pipeline(
 ) -> PipelineResult:
     """Run ingestion, discovery, extraction, analysis, and ranking together."""
 
-    normalized_posts = normalize_posts(validate_posts(posts))
+    normalized_posts = validate_posts(posts)
     normalized_commenters = normalize_commenters(validate_commenters(commenters))
     analysis_encoder = encoder if encoder is not None else SentenceTransformerEncoder()
-    post_scores = semantic_text_scores(
+    selected_posts, warning = discover_posts(
         phrase,
-        [post["snippet"] for post in normalized_posts],
-        analysis_encoder,
+        normalized_posts,
+        encoder=analysis_encoder,
     )
-    selected_posts = select_posts_by_scores(normalized_posts, post_scores)
     selected_post_ids = {post["post_id"] for post in selected_posts}
     selected_commenters = [
         commenter
@@ -74,7 +71,7 @@ def run_pipeline(
         profiles=profiles,
         analyses=analyses,
         ranked_profiles=ranked_profiles,
-        warning=selection_warning(len(selected_posts)),
+        warning=warning,
     )
 
 
