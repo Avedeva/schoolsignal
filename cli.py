@@ -13,6 +13,12 @@ if str(SRC) not in sys.path:
 
 from edxso_discovery.analysis import OfflineDemoEncoder  # noqa: E402
 from edxso_discovery.config import DEFAULT_PHRASE  # noqa: E402
+from edxso_discovery.evaluation import (  # noqa: E402
+    EvaluationError,
+    assert_thresholds,
+    evaluate_result,
+    load_gold_labels,
+)
 from edxso_discovery.exports import write_exports  # noqa: E402
 from edxso_discovery.pipeline import run_pipeline_from_files  # noqa: E402
 
@@ -30,6 +36,16 @@ def build_parser() -> argparse.ArgumentParser:
         "--mock-embeddings",
         action="store_true",
         help="Use deterministic offline embeddings for fixtures/tests; not production analysis.",
+    )
+    parser.add_argument(
+        "--evaluate",
+        action="store_true",
+        help="Evaluate the run against a synthetic or supplied gold-label JSON file.",
+    )
+    parser.add_argument(
+        "--gold-labels",
+        type=Path,
+        default=ROOT / "data" / "fixtures" / "gold_labels.json",
     )
     return parser
 
@@ -58,6 +74,15 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Unique commenter profiles: {len(result.profiles)}")
     if result.warning:
         print(f"Warning: {result.warning}")
+    if args.evaluate:
+        try:
+            metrics = evaluate_result(result, load_gold_labels(args.gold_labels))
+            assert_thresholds(metrics)
+        except EvaluationError as exc:
+            print(f"Evaluation failed: {exc}", file=sys.stderr)
+            return 3
+        for name, value in metrics.items():
+            print(f"{name}: {value:.4f}")
     for kind, path in paths.items():
         print(f"{kind.upper()} export: {path}")
     return 0

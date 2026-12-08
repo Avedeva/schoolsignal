@@ -49,13 +49,15 @@ Verification: `ruff check .` → All checks passed; `python -m pytest -q` → 36
 
 Verification: `ruff check .` → All checks passed; `python -m pytest -q` → 37 passed.
 
-### 5. Evaluation harness — in progress
+### 5. Evaluation harness — complete
 
 - Add fixture-level gold labels for post relevance and profile category relevance.
 - Compute post precision/recall@5, commenter coverage, duplicate rate, ranking precision@k, and explanation evidence coverage.
 - Add regression thresholds and a CLI evaluation command.
 
-### 6. UI, CLI, exports, data controls — planned
+Verification: `ruff check .` → All checks passed; `python -m pytest -q` → 39 passed; fixture evaluation passed all thresholds.
+
+### 6. UI, CLI, exports, data controls — in progress
 
 - Connect Streamlit pages and CLI to persisted runs while preserving the shared pipeline.
 - Add run/source status, completeness ledger, evidence drill-down, and delete/export controls.

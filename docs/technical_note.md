@@ -16,6 +16,8 @@ The model is `sentence-transformers/all-MiniLM-L6-v2`, loaded lazily on CPU and 
 
 The score is 50% semantic similarity, 30% ecosystem evidence, and 20% engagement coverage by default. Each component is scaled to 0–100; engagement coverage is `min(100, distinct supplied posts / 3 × 100)`. Ecosystem evidence is the product of matched-category coverage (`matched / 3`) and observed-field coverage (`fields / 4`), each capped at 1, then multiplied by 100. The weights are configurable but must sum to 1. Scores express heuristic relevance for review, not probability of conversion or guaranteed outreach success.
 
+Fixture evaluation is intentionally separate from model training. Gold labels record which synthetic posts are relevant and which broad categories apply to synthetic profiles. The harness reports post precision/recall@5, commenter coverage, duplicate rate, ranking precision@3, and explanation evidence coverage, with regression thresholds enforced by the CLI `--evaluate` flag.
+
 ## Traceability and limitations
 
 Each commenter/post relationship is retained so a ranked person can be traced to the supplied post URLs. People with a valid LinkedIn profile URL can be deduplicated using its normalized form. Missing URLs or profile fields stay unknown; records with insufficient identity information must not be silently merged. The system cannot establish that an imported commenter list is complete.

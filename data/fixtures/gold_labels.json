@@ -1,0 +1,18 @@
+{
+  "dataset": "synthetic_fixture",
+  "post_relevance": {
+    "DEMO-P01": true,
+    "DEMO-P02": true,
+    "DEMO-P03": true,
+    "DEMO-P04": true,
+    "DEMO-P05": true
+  },
+  "profile_categories": {
+    "DEMO ALICE ADVISOR": ["school_consultant_or_advisor", "multi_school_advisor"],
+    "DEMO BOB PRINCIPAL": ["former_principal_or_school_leader"],
+    "DEMO CAROL FOUNDER": ["education_entrepreneur", "edtech_founder_multiple_schools"],
+    "DEMO DANA TRUSTEE": ["school_trustee"],
+    "DEMO FRANK OWNER": ["school_owner_or_director", "multi_school_advisor"],
+    "DEMO ELI LIMITED": []
+  }
+}

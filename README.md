@@ -14,6 +14,8 @@ This checkout contains the local MVP: typed schemas, CSV/JSON ingestion, validat
 - `src/edxso_discovery/processing.py` — URL/date normalization, candidate post selection, and commenter deduplication (implemented in Phase 2).
 - `src/edxso_discovery/analysis.py` — lazy Sentence Transformers embeddings and professional-context classification (implemented in Phase 3).
 - `src/edxso_discovery/ranking.py` — configurable weighted score calculation, deterministic ranking, and explanations (implemented in Phase 4).
+- `src/edxso_discovery/storage.py` — run-scoped SQLite persistence, provenance, evidence, and completeness records.
+- `src/edxso_discovery/evaluation.py` — fixture/gold-label quality metrics and regression thresholds.
 - `src/edxso_discovery/pipeline.py` — shared orchestration for all six workflow stages.
 - `src/edxso_discovery/exports.py` — ranked-profile, post, relationship CSVs and lossless JSON.
 - `app.py` and `cli.py` — SchoolSignal Streamlit and command-line entry points.
