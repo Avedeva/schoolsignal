@@ -21,6 +21,7 @@ from edxso_discovery.evaluation import (  # noqa: E402
 )
 from edxso_discovery.exports import write_exports  # noqa: E402
 from edxso_discovery.pipeline import run_pipeline_from_files  # noqa: E402
+from edxso_discovery.storage import SQLiteStore, persist_pipeline_result  # noqa: E402
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -47,6 +48,17 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=ROOT / "data" / "fixtures" / "gold_labels.json",
     )
+    parser.add_argument(
+        "--db",
+        type=Path,
+        default=ROOT / "data" / "schoolsignal.sqlite3",
+        help="Local SQLite run store (use --no-persist for a stateless run).",
+    )
+    parser.add_argument(
+        "--no-persist",
+        action="store_true",
+        help="Do not save this run to the local SQLite store.",
+    )
     return parser
 
 
@@ -65,6 +77,16 @@ def main(argv: list[str] | None = None) -> int:
             args.output_dir,
             export_format=args.format,
         )
+        run_id = None
+        if not args.no_persist:
+            args.db.parent.mkdir(parents=True, exist_ok=True)
+            with SQLiteStore(args.db) as store:
+                run_id = persist_pipeline_result(
+                    result,
+                    store,
+                    source_type="authorised_import",
+                    source_ref=str(args.posts),
+                )
     except (OSError, RuntimeError, ValueError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
@@ -74,6 +96,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Unique commenter profiles: {len(result.profiles)}")
     if result.warning:
         print(f"Warning: {result.warning}")
+    if run_id:
+        print(f"SQLite run: {run_id} ({args.db})")
     if args.evaluate:
         try:
             metrics = evaluate_result(result, load_gold_labels(args.gold_labels))

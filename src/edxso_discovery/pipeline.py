@@ -14,6 +14,7 @@ from .discovery import discover_posts
 from .ingestion import load_commenters, load_posts, validate_posts
 from .ranking import rank_profiles
 from .schemas import (
+    CommenterRecord,
     CompletenessLedger,
     DeduplicatedCommenter,
     PostRecord,
@@ -29,6 +30,7 @@ class PipelineResult:
     phrase: str
     selected_posts: list[PostRecord]
     profiles: list[DeduplicatedCommenter]
+    relationships: list[CommenterRecord]
     analyses: list[ProfileAnalysis]
     ranked_profiles: list[RankedProfile]
     warning: str | None
@@ -67,6 +69,7 @@ def run_pipeline(
         phrase=phrase.strip(),
         selected_posts=selected_posts,
         profiles=profiles,
+        relationships=capture.relationships,
         analyses=analyses,
         ranked_profiles=ranked_profiles,
         warning=warning,

@@ -33,7 +33,7 @@ class SQLiteStore:
 
     def __init__(self, path: str | Path = ":memory:") -> None:
         self.path = str(path)
-        self.connection = sqlite3.connect(self.path)
+        self.connection = sqlite3.connect(self.path, check_same_thread=False)
         self.connection.row_factory = sqlite3.Row
         self.connection.execute("PRAGMA foreign_keys = ON")
         self._create_schema()
@@ -217,7 +217,9 @@ class SQLiteStore:
     ) -> None:
         rows = []
         for index, commenter in enumerate(commenters, start=1):
-            relationship_id = str(commenter.get("fixture_id") or f"{commenter['post_id']}:{index}")
+            relationship_id = (
+                f"{commenter['post_id']}:{index}:{commenter.get('fixture_id', '')}"
+            )
             rows.append(
                 (
                     run_id,
@@ -314,4 +316,46 @@ class SQLiteStore:
     def delete_run(self, run_id: str) -> None:
         self.connection.execute("DELETE FROM runs WHERE run_id = ?", (run_id,))
         self.connection.commit()
+
+    def list_runs(self) -> list[dict[str, Any]]:
+        rows = self.connection.execute(
+            "SELECT * FROM runs ORDER BY started_at DESC"
+        ).fetchall()
+        return [dict(row) for row in rows]
+
+
+def persist_pipeline_result(
+    result: Any,
+    store: SQLiteStore,
+    *,
+    source_type: str,
+    source_ref: str = "",
+) -> str:
+    """Persist one PipelineResult and return its local run ID."""
+
+    run = store.create_run(result.phrase, source_type)
+    run_id = run["run_id"]
+    store.save_source(
+        {
+            "source_id": "primary",
+            "run_id": run_id,
+            "source_type": source_type,
+            "source_ref": source_ref,
+            "provenance": source_type,
+            "collected_at": run["started_at"],
+            "status": "supplied",
+        }
+    )
+    store.save_posts(run_id, result.selected_posts, source_ref=source_ref)
+    store.save_commenters(run_id, result.relationships, source_ref=source_ref)
+    store.save_profiles(run_id, result.profiles)
+    evidence = []
+    for analysis in result.analyses:
+        for record in analysis.get("evidence_records", []):
+            evidence.append({**record, "run_id": run_id})
+    store.save_evidence(evidence)
+    ledger = {**result.completeness, "run_id": run_id}
+    store.save_completeness(ledger)
+    store.finish_run(run_id, warning=result.warning or "")
+    return run_id
 

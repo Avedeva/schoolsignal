@@ -1,6 +1,11 @@
 import pytest
 
-from edxso_discovery.storage import SQLiteStore
+from edxso_discovery.analysis import OfflineDemoEncoder
+from edxso_discovery.pipeline import run_pipeline_from_files
+from edxso_discovery.storage import SQLiteStore, persist_pipeline_result
+
+
+ROOT = __import__("pathlib").Path(__file__).resolve().parents[1]
 
 
 def test_sqlite_store_round_trips_run_and_run_scoped_records() -> None:
@@ -77,3 +82,25 @@ def test_sqlite_rejects_evidence_for_unknown_profile() -> None:
                     }
                 ]
             )
+
+
+def test_pipeline_result_persists_relationships_evidence_and_ledger() -> None:
+    result = run_pipeline_from_files(
+        "K12 B2B Sales",
+        posts_path=ROOT / "data" / "fixtures" / "demo_posts.csv",
+        commenters_path=ROOT / "data" / "fixtures" / "demo_commenters.csv",
+        encoder=OfflineDemoEncoder(),
+    )
+    with SQLiteStore() as store:
+        run_id = persist_pipeline_result(
+            result,
+            store,
+            source_type="synthetic_fixture",
+            source_ref="data/fixtures",
+        )
+        snapshot = store.snapshot(run_id)
+        assert snapshot["post_count"] == 5
+        assert snapshot["commenter_relationship_count"] == 11
+        assert snapshot["profile_count"] == 6
+        assert snapshot["evidence_count"] > 0
+        assert snapshot["completeness"]["captured_relationships"] == 11

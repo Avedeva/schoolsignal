@@ -15,17 +15,40 @@ The requested `EDXSO_SPEC.md` file is not present in this checkout, Git history,
 - Streamlit and CLI interfaces share the pipeline. The Streamlit app has synthetic-fixture and authorised-upload lanes.
 - The bundled data is synthetic only: names start with `DEMO` and links use `example.com`.
 - A public GitHub repository exists at `https://github.com/Avedeva/schoolsignal`.
+- SQLite run storage records source provenance, selected posts, commenter relationships,
+  profiles, evidence, and completeness; the UI and CLI can persist and delete local runs.
+- CSV exports cover ranked profiles, posts, relationships, evidence, and completeness;
+  JSON preserves all relationships and analysis records.
+- Evaluation thresholds, ruff checks, pytest, compile checks, and a GitHub Actions workflow
+  are present. Streamlit AppTest covers all dashboard screens with the synthetic fixture.
 
-## Gaps to close
+## Remaining gaps and explicit blockers
 
-1. No SQLite persistence or run-level audit ledger exists.
-2. Post discovery is import-first only; the manual URL lane and provenance records need a first-class source adapter.
-3. Commenter completeness is currently a warning/count, not a ledger of expected, captured, missing, and excluded relationships.
-4. AI analysis exposes inferred categories but does not yet store verified evidence claims separately from model output.
-5. There is no evaluation harness for ranking quality, coverage, or threshold regressions.
-6. UI data controls need explicit retention/delete/export controls and run metadata.
-7. CI, ruff configuration, and deployment smoke verification are not yet present.
-8. The permanent Streamlit Cloud account connection is a human action; no payment or billing step is authorized.
+1. `EDXSO_SPEC.md` is missing, so exact section-11 compliance cannot be independently
+   checked. Supply that file to complete the spec-specific audit.
+2. No live LinkedIn post search or commenter API is connected. This is intentional: the
+   assignment forbids unauthorised scraping and the repository has no provider credentials.
+   A production source adapter remains a human/provider integration step.
+3. A durable Streamlit Community Cloud URL requires a human GitHub/Streamlit account
+   connection. This is not automated and must not trigger a payment or billing action.
+4. Real Sentence Transformer weights may require network access on first run. Offline
+   deterministic embeddings are clearly labeled and used for synthetic tests only.
+
+## Verification evidence
+
+The latest local gate is:
+
+```text
+ruff check .
+All checks passed!
+
+python -m pytest -q
+42 passed
+```
+
+The suite includes SQLite round trips and cascade deletion, manual URL no-fetch
+validation, commenter coverage/deduplication, evidence-aware ranking, evaluation
+thresholds, CLI persistence/stateless modes, exports, and all Streamlit screens.
 
 ## Safety invariants
 
@@ -33,3 +56,4 @@ The requested `EDXSO_SPEC.md` file is not present in this checkout, Git history,
 - Never invent posts, commenters, profile URLs, employment history, or evidence.
 - Keep synthetic records visibly synthetic and keep personal data out of fixtures, tests, and Git.
 - A result must carry source provenance and a completeness status.
+- Keep `data/*.sqlite3`, generated exports, provider credentials, and model caches out of Git.

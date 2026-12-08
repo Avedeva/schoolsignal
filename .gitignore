@@ -15,4 +15,5 @@ learn.md
 .cache/
 .streamlit/secrets.toml
 exports/
+data/*.sqlite3
 

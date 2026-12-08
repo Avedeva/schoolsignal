@@ -17,7 +17,7 @@ This checkout contains the local MVP: typed schemas, CSV/JSON ingestion, validat
 - `src/edxso_discovery/storage.py` — run-scoped SQLite persistence, provenance, evidence, and completeness records.
 - `src/edxso_discovery/evaluation.py` — fixture/gold-label quality metrics and regression thresholds.
 - `src/edxso_discovery/pipeline.py` — shared orchestration for all six workflow stages.
-- `src/edxso_discovery/exports.py` — ranked-profile, post, relationship CSVs and lossless JSON.
+- `src/edxso_discovery/exports.py` — ranked-profile, post, relationship, evidence, completeness CSVs and lossless JSON.
 - `app.py` and `cli.py` — SchoolSignal Streamlit and command-line entry points.
 
 ## Setup
@@ -52,6 +52,8 @@ python cli.py `
 
 `--mock-embeddings` is an explicit offline mode for synthetic fixtures and tests. Omit it for real semantic analysis with the configured Sentence Transformer model and an authorised source.
 
+Every CLI run is saved to `data/schoolsignal.sqlite3` by default. Use `--db path/to/runs.sqlite3` to choose another local store or `--no-persist` for a stateless export-only run. The dashboard exposes the same local run list and a confirmation-gated delete control under **Data Controls**.
+
 ## Input schemas
 
 Posts use `post_id`, `post_url`, `author_name`, `published_at`, `snippet`, and `source_type`. Commenter files use one row per commenter/post relationship and include `post_id`, `name`, `profile_url`, `current_role`, `organization`, `location`, `headline`, `about`, and `experience_summary`. Missing values should remain blank. Optional `fixture_id` is reserved for deterministic synthetic test rows and is not a substitute for a real LinkedIn profile URL.
@@ -74,6 +76,6 @@ Import only data you are authorised to access. Keep only fields needed to assess
 
 The dashboard is locally runnable with `streamlit run app.py`. A deployment-ready `.streamlit/config.toml` and `runtime.txt` are included. The public source repository is [Avedeva/schoolsignal](https://github.com/Avedeva/schoolsignal). A temporary verified preview tunnel is available during the current run; it is not a durable production deployment. Streamlit Community Cloud still requires an interactive account connection. No real LinkedIn data or credentials are needed for the synthetic fixture.
 
-Before deployment, run `python -m pytest -q`, `python -m compileall -q src tests app.py cli.py`, and a CLI smoke run with an authorised or clearly labeled test source. This repository has no connected live LinkedIn integration.
+Before deployment, run `ruff check .`, `python -m pytest -q`, `python -m compileall -q src tests app.py cli.py`, and a CLI smoke run with an authorised or clearly labeled test source. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). This repository has no connected live LinkedIn integration.
 
 

@@ -63,6 +63,7 @@ def export_json(result: PipelineResult) -> str:
         "phrase": result.phrase,
         "warning": result.warning,
         "posts": result.selected_posts,
+        "relationships": result.relationships,
         "profiles": result.ranked_profiles,
         "analyses": result.analyses,
         "completeness": result.completeness,
@@ -116,6 +117,50 @@ def export_relationships_csv(result: PipelineResult) -> str:
     return output.getvalue()
 
 
+def export_evidence_csv(result: PipelineResult) -> str:
+    """Return observed evidence records without flattening inferred labels."""
+
+    fields = (
+        "evidence_id",
+        "name",
+        "profile_url",
+        "field_name",
+        "value",
+        "provenance",
+        "verified",
+        "source_ref",
+    )
+    output = io.StringIO(newline="")
+    writer = csv.DictWriter(output, fieldnames=fields)
+    writer.writeheader()
+    for analysis in result.analyses:
+        for record in analysis.get("evidence_records", []) or []:
+            writer.writerow(
+                {
+                    "evidence_id": record.get("evidence_id", ""),
+                    "name": analysis.get("name", ""),
+                    "profile_url": analysis.get("profile_url", ""),
+                    "field_name": record.get("field_name", ""),
+                    "value": record.get("value", ""),
+                    "provenance": record.get("provenance", ""),
+                    "verified": record.get("verified", False),
+                    "source_ref": record.get("source_ref", ""),
+                }
+            )
+    return output.getvalue()
+
+
+def export_completeness_csv(result: PipelineResult) -> str:
+    """Return the source-coverage ledger as one CSV row."""
+
+    fields = tuple(result.completeness)
+    output = io.StringIO(newline="")
+    writer = csv.DictWriter(output, fieldnames=fields)
+    writer.writeheader()
+    writer.writerow(result.completeness)
+    return output.getvalue()
+
+
 def write_exports(
     result: PipelineResult,
     output_dir: str | Path,
@@ -142,6 +187,14 @@ def write_exports(
             export_relationships_csv(result), encoding="utf-8", newline=""
         )
         paths["relationships_csv"] = relationships_path
+        evidence_path = destination / f"{stem}_evidence.csv"
+        evidence_path.write_text(export_evidence_csv(result), encoding="utf-8", newline="")
+        paths["evidence_csv"] = evidence_path
+        completeness_path = destination / f"{stem}_completeness.csv"
+        completeness_path.write_text(
+            export_completeness_csv(result), encoding="utf-8", newline=""
+        )
+        paths["completeness_csv"] = completeness_path
     if export_format in {"json", "both"}:
         json_path = destination / f"{stem}.json"
         json_path.write_text(export_json(result), encoding="utf-8")

@@ -59,6 +59,19 @@ class CategoryMatch(TypedDict):
     evidence: list[str]
 
 
+class EvidenceRecord(TypedDict):
+    """Observed evidence kept separate from model-inferred labels."""
+
+    evidence_id: str
+    run_id: str
+    profile_key: str
+    field_name: str
+    value: str
+    provenance: str
+    verified: bool
+    source_ref: str
+
+
 class ProfileAnalysis(TypedDict):
     """Explainable semantic classification for one deduplicated profile."""
 
@@ -122,19 +135,6 @@ class SourceRecord(TypedDict):
     provenance: str
     collected_at: str
     status: str
-
-
-class EvidenceRecord(TypedDict):
-    """Observed evidence kept separate from model-inferred labels."""
-
-    evidence_id: str
-    run_id: str
-    profile_key: str
-    field_name: str
-    value: str
-    provenance: str
-    verified: bool
-    source_ref: str
 
 
 class CompletenessLedger(TypedDict):

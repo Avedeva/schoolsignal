@@ -49,7 +49,7 @@ Explain the weighted score: 50% semantic similarity, 30% ecosystem evidence, and
 
 ### 6:15–7:00 — Downloads
 
-Open **Export** and download ranked profiles, selected posts, relationships, and the full JSON payload. Explain that CSV keeps review-friendly flat rows while JSON preserves posts, profiles, analyses, warnings, and arrays without flattening.
+Open **Export** and download ranked profiles, selected posts, relationships, evidence, completeness, and the full JSON payload. Explain that CSV keeps review-friendly flat rows while JSON preserves posts, relationships, profiles, analyses, warnings, and arrays without flattening. Open **Data Controls** to show the local SQLite run ledger; deletion is confirmation-gated and affects only the selected local run.
 
 ### 7:00–8:00 — CLI parity
 
@@ -62,10 +62,11 @@ python cli.py `
   --commenters data/fixtures/demo_commenters.csv `
   --format both `
   --output-dir exports/demo `
-  --mock-embeddings
+  --mock-embeddings `
+  --db exports/demo.sqlite3
 ```
 
-Show the selected-post count, commenter count, warning, and created files. Explain that CLI and Streamlit call the same `PipelineResult` pipeline, so validation and ranking do not diverge between interfaces.
+Show the selected-post count, commenter count, warning, SQLite run ID, and created files. Use `--no-persist` when a stateless export is preferred. Explain that CLI and Streamlit call the same `PipelineResult` pipeline, so validation and ranking do not diverge between interfaces.
 
 ### 8:00–8:30 — Production path and limitations
 

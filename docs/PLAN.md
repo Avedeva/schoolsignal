@@ -57,18 +57,22 @@ Verification: `ruff check .` → All checks passed; `python -m pytest -q` → 37
 
 Verification: `ruff check .` → All checks passed; `python -m pytest -q` → 39 passed; fixture evaluation passed all thresholds.
 
-### 6. UI, CLI, exports, data controls — in progress
+### 6. UI, CLI, exports, data controls — complete
 
 - Connect Streamlit pages and CLI to persisted runs while preserving the shared pipeline.
 - Add run/source status, completeness ledger, evidence drill-down, and delete/export controls.
 - Export audit metadata, evidence, completeness, posts, profiles, and relationships as CSV/JSON.
 
-### 7. Tests, CI, docs, deployment readiness — planned
+Verification: `ruff check .` → All checks passed; `python -m pytest -q` → 42 passed. Streamlit AppTest exercised Overview, Discovery, Ranked Profiles, Profile Details, Post Traceability, Export, Data Controls, and Methodology without errors. CLI persistence and `--no-persist` were tested with a temporary SQLite database.
+
+### 7. Tests, CI, docs, deployment readiness — in progress
 
 - Add ruff configuration, CI workflow, full unit/integration/evaluation tests, and compile checks.
 - Update README, technical note, demo script, and learn.md with the SQLite/data-control architecture.
 - Verify every UI screen with Streamlit AppTest and launch smoke checks.
 - Verify deployment packaging; permanent Streamlit Cloud connection remains a human account action and must not trigger payment.
+
+Completed in this milestone: ruff configuration, GitHub Actions workflow, deployment instructions, CLI/Streamlit integration tests, and full export/data-control documentation. Remaining checks are the final clean-tree audit, compile/CLI smoke commands, secret/data scan, and a fresh Streamlit process smoke launch.
 
 ## Decisions recorded
 

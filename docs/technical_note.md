@@ -4,7 +4,7 @@
 
 The project uses an import-first access model. It will process user-uploaded CSV/JSON, manually supplied post URLs with authorised post/commenter records, or a future approved API/licensed-provider adapter. It does not automate LinkedIn browsing or bypass access controls. Imported and synthetic data must be labeled by provenance. A result is only as complete as its supplied source.
 
-The current repository includes the local MVP: CSV/JSON ingestion, schema validation, normalization, semantic post selection, a manual URL lane that never fetches LinkedIn, commenter/post traceability, SQLite run storage, lazy CPU Sentence Transformer embeddings, eight-category professional-context classification, configurable weighted scoring, evidence-based explanations, a shared pipeline, a polished Streamlit UI, a CLI, and separate CSV/JSON exports.
+The current repository includes the local MVP: CSV/JSON ingestion, schema validation, normalization, semantic post selection, a manual URL lane that never fetches LinkedIn, commenter/post traceability, SQLite run storage, lazy CPU Sentence Transformer embeddings, eight-category professional-context classification, configurable weighted scoring, evidence-based explanations, a shared pipeline, a polished Streamlit UI, a CLI, and separate profile/post/relationship/evidence/completeness CSV plus lossless JSON exports.
 
 ## Architecture
 
@@ -37,11 +37,12 @@ Python 3.11+ and pinned dependencies are listed in `requirements.txt`. Run local
 The repository verification commands are:
 
 ```powershell
+ruff check .
 python -m pytest -q
 python -m compileall -q src tests app.py cli.py
 python cli.py --help
 ```
 
-The interface integration test runs the CLI in a subprocess with the synthetic fixture and offline encoder, checks both export files, and exercises the Streamlit module through its fixture helper without requiring a running browser session. The 5–10 minute walkthrough is documented in [docs/demo_script.md](demo_script.md).
+The interface integration tests run the CLI in a subprocess with the synthetic fixture, check persistence and stateless exports, and use Streamlit AppTest to exercise every dashboard screen without requiring a browser session. The 5–10 minute walkthrough is documented in [docs/demo_script.md](demo_script.md).
 
-The project does not claim live LinkedIn integration. Any live-looking result must come from an authorised import, official API access where permitted, or a clearly labeled compliant provider. The bundled fixture is synthetic.
+The project does not claim live LinkedIn integration. Any live-looking result must come from an authorised import, official API access where permitted, or a clearly labeled compliant provider. The bundled fixture is synthetic. See [docs/DEPLOYMENT.md](DEPLOYMENT.md) for the no-payment Streamlit Cloud handoff.

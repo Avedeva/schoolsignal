@@ -23,6 +23,8 @@ def manual_post_records(entries: Sequence[Mapping[str, Any]]) -> list[PostRecord
     seen_urls: set[str] = set()
     records: list[PostRecord] = []
     for index, entry in enumerate(entries, start=1):
+        if not isinstance(entry, Mapping):
+            raise DataValidationError(f"manual row {index} must be an object")
         url = normalize_post_url(entry.get("post_url"))
         if not url:
             raise DataValidationError(f"manual row {index} has an invalid LinkedIn post URL")
